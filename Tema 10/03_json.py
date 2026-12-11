@@ -3,12 +3,36 @@
 # Fes servir json i fitxers temporals amb codificació UTF-8.
 ###
 
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 # Exercici 1 - Bàsic - Configuració d'un dispositiu
 # Implementa desar_configuracio(ruta, configuracio) i llegir_configuracio(ruta)
 # amb json.dump i json.load. Fes servir ensure_ascii=False per als accents.
 # El diccionari següent s'ha de recuperar igual, incloent-hi True com a bool.
 # Cas límit, {} es recupera com {}.
+
 configuracio = {"dispositiu": "Estació UAB", "actiu": True, "periode_s": 5}
+
+def desar_configuracio(ruta, configuracio):
+    with open(ruta, "w", encoding="utf-8") as fitxer:
+        json.dump(configuracio, fitxer, ensure_ascii=False, indent=2)
+
+def llegir_configuració(ruta):
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        recuperada = json.load(fitxer)
+    return recuperada
+
+carpeta = Path("Tema 10") / "Fitxers_JSON"
+carpeta.mkdir(exist_ok=True)   # Si la carpeta ja existeix, no la crea
+
+ruta = carpeta / "ex_1"
+ruta.unlink(missing_ok=True)    # Si ja existeix el .txt, el borra i crea un nou
+
+desar_configuracio(ruta, configuracio)
+fitxer_ex1 = llegir_configuració(ruta)
+print(fitxer_ex1)
 
 # Exercici 2 - Bàsic - Mitjana d'un històric
 # Implementa mitjana_historic(ruta). El JSON conté una llista de diccionaris
